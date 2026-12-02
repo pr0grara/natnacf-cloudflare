@@ -3640,9 +3640,57 @@ html {
   }
 }
 
-// Stripe pricing table
-.dn-pricing {
-  margin-bottom: space(12);
+// Monthly giving tiers (Stripe payment links)
+.dn-monthly {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto space(6);
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: space(4);
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: space(6) space(4);
+    background: color(surface);
+    border: 1px solid color(border-light);
+    border-radius: 12px;
+    box-shadow: shadow(sm);
+  }
+
+  &__amt {
+    font-size: font-size(3xl);
+    font-weight: 700;
+    color: color(text-primary);
+    line-height: 1;
+  }
+
+  &__per {
+    margin: space(2) 0 space(5);
+    font-size: font-size(sm);
+    color: color(text-muted);
+  }
+
+  &__btn {
+    width: 100%;
+    padding: space(3) space(4);
+    border: 2px solid color(accent-primary);
+    border-radius: 10px;
+    color: color(accent-primary);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: color(accent-primary);
+      color: white;
+    }
+  }
 }
 
 // Bottom grid
@@ -3775,8 +3823,18 @@ html {
     font-size: 0.7rem;
   }
 
-  .dn-pricing {
-    margin-bottom: space(8);
+  .dn-monthly {
+    grid-template-columns: repeat(2, 1fr);
+    gap: space(3);
+  }
+
+  .dn-monthly__card {
+    padding: space(5) space(3);
+  }
+
+  .dn-monthly__btn {
+    padding: space(3) space(2);
+    font-size: font-size(sm);
   }
 
   .dn-bottom {
