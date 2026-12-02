@@ -3627,6 +3627,10 @@ html {
   text-align: center;
   font-size: font-size(xl);
   margin-bottom: space(4);
+
+  &--once {
+    margin-top: space(10);
+  }
 }
 
 .dn-manage {

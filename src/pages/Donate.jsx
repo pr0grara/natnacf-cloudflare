@@ -67,6 +67,7 @@ export default function Donate() {
       </div>
 
       {/* One-time gift first, then monthly options */}
+      <h2 className="dn-monthly-title dn-monthly-title--once">Give once</h2>
       <div className="dn-once">
         <a
           href="https://donate.stripe.com/9B600lesP6ae2HK6ek3wQ07"
@@ -74,9 +75,8 @@ export default function Donate() {
           rel="noopener noreferrer"
           className="dn-once__btn"
         >
-          Donate
+          Donate any amount
         </a>
-        <p className="dn-once__hint">One-time gift, any amount.</p>
       </div>
 
       <h2 className="dn-monthly-title">Give monthly</h2>
