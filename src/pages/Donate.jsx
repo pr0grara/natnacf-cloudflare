@@ -66,36 +66,46 @@ export default function Donate() {
         </p>
       </div>
 
-      {/* One-time gift first, then monthly options */}
-      <h2 className="dn-monthly-title dn-monthly-title--once">Give once</h2>
-      <div className="dn-once">
-        <a
-          href="https://donate.stripe.com/9B600lesP6ae2HK6ek3wQ07"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="dn-once__btn"
-        >
-          Donate any amount
-        </a>
-      </div>
+      {/* Two clearly separate choices: one-time vs monthly */}
+      <div className="dn-choices">
+        <div className="dn-choice dn-choice--once">
+          <span className="dn-choice__tag">One-time</span>
+          <h2 className="dn-choice__title">Give once</h2>
+          <p className="dn-choice__note">A single gift. You choose the amount.</p>
+          <a
+            href="https://donate.stripe.com/9B600lesP6ae2HK6ek3wQ07"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dn-once__btn"
+          >
+            Donate any amount
+          </a>
+        </div>
 
-      <h2 className="dn-monthly-title">Give monthly</h2>
-      <ul className="dn-monthly">
-        {MONTHLY_TIERS.map((tier) => (
-          <li key={tier.amount} className="dn-monthly__card">
-            <span className="dn-monthly__amt">${tier.amount}</span>
-            <span className="dn-monthly__per">per month</span>
-            <a
-              href={tier.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="dn-monthly__btn"
-            >
-              Give ${tier.amount}/mo
-            </a>
-          </li>
-        ))}
-      </ul>
+        <div className="dn-choices__or" aria-hidden="true">or</div>
+
+        <div className="dn-choice dn-choice--monthly">
+          <span className="dn-choice__tag">Recurring</span>
+          <h2 className="dn-choice__title">Give monthly</h2>
+          <p className="dn-choice__note">Charged every month. Cancel anytime.</p>
+          <ul className="dn-monthly">
+            {MONTHLY_TIERS.map((tier) => (
+              <li key={tier.amount} className="dn-monthly__card">
+                <span className="dn-monthly__amt">${tier.amount}</span>
+                <span className="dn-monthly__per">per month</span>
+                <a
+                  href={tier.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dn-monthly__btn"
+                >
+                  Give ${tier.amount}/mo
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <p className="dn-manage">
         Already giving monthly?{' '}

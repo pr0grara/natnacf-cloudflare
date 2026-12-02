@@ -3592,10 +3592,6 @@ html {
 
 // One-time Donate button (leads the donate page)
 .dn-once {
-  max-width: 480px;
-  margin: 0 auto space(10);
-  text-align: center;
-
   &__btn {
     display: inline-block;
     min-width: 240px;
@@ -3616,20 +3612,66 @@ html {
     }
   }
 
-  &__hint {
-    margin: space(3) 0 0;
-    font-size: font-size(sm);
-    color: color(text-muted);
-  }
 }
 
-.dn-monthly-title {
+// One-time vs monthly: two separate panels
+.dn-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.6fr);
+  align-items: center;
+  gap: space(6);
+  max-width: 1100px;
+  margin: space(10) auto space(6);
+}
+
+.dn-choices__or {
+  justify-self: center;
+  font-size: font-size(sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color(text-subtle);
+}
+
+.dn-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  font-size: font-size(xl);
-  margin-bottom: space(4);
+  padding: space(8) space(6);
+  border-radius: 16px;
 
   &--once {
-    margin-top: space(10);
+    background: color(tertiary-bg);
+    border: 1px solid color(border-light);
+  }
+
+  &--monthly {
+    background: color(accent-light);
+    border: 2px solid color(accent-primary);
+  }
+
+  &__tag {
+    font-size: font-size(xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: color(text-muted);
+  }
+
+  &--monthly &__tag {
+    color: color(accent-primary);
+  }
+
+  &__title {
+    margin: space(2) 0 space(2);
+    font-size: font-size(xl);
+  }
+
+  &__note {
+    margin: 0 0 space(6);
+    font-size: font-size(sm);
+    color: color(text-secondary);
   }
 }
 
@@ -3648,11 +3690,11 @@ html {
 .dn-monthly {
   list-style: none;
   padding: 0;
-  margin: 0 auto space(6);
-  max-width: 880px;
+  margin: 0;
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: space(4);
+  grid-template-columns: repeat(2, 1fr);
+  gap: space(3);
 
   &__card {
     display: flex;
@@ -3827,9 +3869,14 @@ html {
     font-size: 0.7rem;
   }
 
-  .dn-monthly {
-    grid-template-columns: repeat(2, 1fr);
+  .dn-choices {
+    grid-template-columns: minmax(0, 1fr);
     gap: space(3);
+    margin-top: space(8);
+  }
+
+  .dn-choice {
+    padding: space(6) space(3);
   }
 
   .dn-monthly__card {
