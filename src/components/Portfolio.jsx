@@ -74,12 +74,10 @@ export default function Portfolio() {
                 <h3>{i.title}</h3>
                 <p className="portfolio-tagline">{i.tagline}</p>
                 {i.desc.map((d, index) => <p key={index}>{d}</p>)}
-                {i.link ? (
+                {i.link && (
                   <Link className="link" to={i.link} aria-label={`Learn more about ${i.title}`}>
                     Learn More
                   </Link>
-                ) : (
-                  <span className="link coming-soon">Coming Soon</span>
                 )}
               </div>
             </article>

@@ -1,10 +1,10 @@
 import React from 'react'
 
 const stats = [
-  { number: '500+', label: 'Youth Empowered' },
-  { number: '15+', label: 'Communities' },
   { number: '1,200+', label: 'Families Supported' },
-  { number: '10+', label: 'Programs' }
+  { number: '160+', label: 'Students Sponsored' },
+  { number: '60+', label: 'Orphaned Children Housed' },
+  { number: '680+', label: 'Sanitary Pad Recipients' }
 ]
 
 export default function ImpactDonate() {

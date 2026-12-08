@@ -1091,77 +1091,6 @@ p {
 }
 
 // ================================
-// Impact Statistics
-// ================================
-
-.impact-stats {
-  @extend .section;
-  background: white;
-  text-align: center;
-  
-  .container {
-    max-width: 100%;
-    padding: 0 space(6);
-  }
-  
-  h2 {
-    font-size: font-size(3xl);
-    font-weight: 700;
-    margin-bottom: space(2);
-  }
-  
-  > .container > p {
-    color: color(text-secondary);
-    margin-bottom: space(12);
-  }
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: space(8);
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  overflow-x: hidden;
-  
-  @media (max-width: map-get($breakpoints, md)) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: space(6);
-  }
-  
-  @media (max-width: map-get($breakpoints, sm)) {
-    gap: space(4);
-    padding: 0 space(2);
-  }
-}
-
-.stat-card {
-  text-align: center;
-  
-  .stat-number {
-    font-size: font-size(4xl);
-    font-weight: 700;
-    color: #3b5bdb;
-    display: block;
-    line-height: 1;
-    margin-bottom: space(2);
-    
-    @media (max-width: map-get($breakpoints, sm)) {
-      font-size: font-size(2xl);
-    }
-  }
-  
-  .stat-label {
-    color: color(text-secondary);
-    font-size: font-size(xs);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    font-weight: 500;
-  }
-}
-
-// ================================
 // Photo Gallery Section
 // ================================
 
@@ -3378,15 +3307,6 @@ html {
   p {
     max-width: 500px;
     margin: 0 auto space(6) auto;
-  }
-}
-
-.coming-soon {
-  color: color(text-muted) !important;
-  cursor: default;
-  
-  &::after {
-    content: none !important;
   }
 }
 
