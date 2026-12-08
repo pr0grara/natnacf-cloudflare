@@ -1,9 +1,17 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { FiCheck, FiCopy } from 'react-icons/fi'
 import donateGif from '../assets/donate_video.gif'
 import impactImage from '../assets/natna_impact.jpg'
 
 const ZELLE_EMAIL = 'natnachildrensfoundation@gmail.com'
+
+// Live Stripe payment links, each a monthly subscription price (checked via API 2026-12-02).
+const MONTHLY_TIERS = [
+  { amount: 5, href: 'https://buy.stripe.com/4gMcN784r4262HKfOU3wQ06' },
+  { amount: 25, href: 'https://buy.stripe.com/9B68wRdoLgOS5TW7io3wQ03' },
+  { amount: 50, href: 'https://buy.stripe.com/9B6cN7fwT9mq824byE3wQ02' },
+  { amount: 100, href: 'https://buy.stripe.com/9B65kFaczdCG1DGbyE3wQ04' },
+]
 
 function ZelleSection() {
   const [open, setOpen] = useState(false)
@@ -47,14 +55,6 @@ function ZelleSection() {
 }
 
 export default function Donate() {
-  useEffect(() => {
-    if (document.querySelector('script[src*="pricing-table.js"]')) return
-    const script = document.createElement('script')
-    script.src = 'https://js.stripe.com/v3/pricing-table.js'
-    script.async = true
-    document.head.appendChild(script)
-  }, [])
-
   return (
     <section className="dn-page">
       {/* Hero */}
@@ -66,25 +66,45 @@ export default function Donate() {
         </p>
       </div>
 
-      {/* One-time gift first, then monthly options */}
-      <div className="dn-once">
-        <a
-          href="https://donate.stripe.com/9B600lesP6ae2HK6ek3wQ07"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="dn-once__btn"
-        >
-          Donate
-        </a>
-        <p className="dn-once__hint">One-time gift, any amount.</p>
-      </div>
+      {/* Two clearly separate choices: one-time vs monthly */}
+      <div className="dn-choices">
+        <div className="dn-choice dn-choice--once">
+          <span className="dn-choice__tag">One-time</span>
+          <h2 className="dn-choice__title">Give once</h2>
+          <p className="dn-choice__note">A single gift. You choose the amount.</p>
+          <a
+            href="https://donate.stripe.com/9B600lesP6ae2HK6ek3wQ07"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dn-once__btn"
+          >
+            Donate any amount
+          </a>
+        </div>
 
-      <h2 className="dn-monthly-title">Give monthly</h2>
-      <div className="dn-pricing">
-        <stripe-pricing-table
-          pricing-table-id="prctbl_1TIYoIQQkg3V48Jv4koytm1S"
-          publishable-key="pk_live_51T65F9QQkg3V48JvfdqFzVDxV3Dd3DfGKPQACXQ0GpSWaaOREXu2eyhSj6FeAnJBv4NLrdBJdchhkozyn50ZjaLC00c3vzOsHH"
-        />
+        <div className="dn-choices__or" aria-hidden="true">or</div>
+
+        <div className="dn-choice dn-choice--monthly">
+          <span className="dn-choice__tag">Recurring</span>
+          <h2 className="dn-choice__title">Give monthly</h2>
+          <p className="dn-choice__note">Charged every month. Cancel anytime.</p>
+          <ul className="dn-monthly">
+            {MONTHLY_TIERS.map((tier) => (
+              <li key={tier.amount} className="dn-monthly__card">
+                <span className="dn-monthly__amt">${tier.amount}</span>
+                <span className="dn-monthly__per">per month</span>
+                <a
+                  href={tier.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dn-monthly__btn"
+                >
+                  Give ${tier.amount}/mo
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <p className="dn-manage">
