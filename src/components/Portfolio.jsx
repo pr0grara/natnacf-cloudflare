@@ -48,10 +48,10 @@ const items = [
     {
       id: 4,
       title: 'Advocacy & Awareness',
-      tagline: 'Advocacy isn\u2019t an add-on, it\u2019s what keeps every other part of our work standing.',
+      tagline: 'The war in Tigray destroyed schools and the systems meant to protect children, and we push to get them rebuilt.',
       desc: [
-        'Advocate for child protection, educational rights, and the rebuilding of schools and other vital infrastructure, so children and youth have safe environments where they can heal, grow, and flourish from within.',
-        'Collaborate with UN agencies, NGOs, and community leaders to influence policy, raise awareness globally, and protect the wellbeing of youth, children, and society as a whole.'
+        'We advocate for child protection, for every child\u2019s right to go to school, and for rebuilding the education infrastructure, from books and hygiene to fiber internet lines being restored. The infrastructure communities rely on.',
+        'We work with NGOs and community leaders to change policy, and we keep people outside Tigray informed about what children and communities there are living through.'
       ],
       image: landscape2,
       alt: 'Tigray landscape with traditional cactus trees',
